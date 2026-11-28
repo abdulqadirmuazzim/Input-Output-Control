@@ -11,15 +11,15 @@ The circuit simulations were created with **Proteus 8 Professional**, an electro
 ## Tools and procedure
 
 1. Installed the Proteus libraries for the Arduino and ESP32 board models.
-<br>
+   <br>
 2. In Proteus, placed the components for the circuit by searching for then in the place tool section and selecting them, then I draged the components from the place sidebar. These include the microcontroller, push button, an LED and a resistor, then connected them according to the design.
-<br>
+   <br>
 3. Wrote one Arduino sketch in Visual Studio Code using PlatformIO. The sketch used pins available in both Proteus board models.
-<br>
+   <br>
 4. Built the sketch once with PlatformIO and obtained the generated HEX file.
-<br>
+   <br>
 5. Loaded that same HEX file into the Arduino Uno and ESP32 models in Proteus.
-<br>
+   <br>
 6. Ran each board simulation separately and checked that pressing the button toggled the LED.
 
 ## Firmware Code
@@ -87,4 +87,4 @@ void loop() {
 
 ### ESP32 — LED on
 
-![Arduino off](./static/esp-on.png)
+![Arduino on](./static/esp-on.png)
