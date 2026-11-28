@@ -87,4 +87,4 @@ void loop() {
 
 ### ESP32 — LED on
 
-![Arduino on](./static/esp-on.png)
+![Arduino on](./static/ESP-on.png)
