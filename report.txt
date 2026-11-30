@@ -1,0 +1,340 @@
+INPUT & OUTPUT CONTROL - INTELLIGENT AI
+PROJECT REPORT
+
+Prepared by: ______________________________________________
+Class / course: ___________________________________________
+Teacher: __________________________________________________
+Submission date: __________________________________________
+
+
+1. INTRODUCTION
+
+This project demonstrates a simple digital input-and-output system using a push button to control an LED. The program detects a button press and changes the LED from off to on or from on to off. The work was simulated in Proteus 8 Professional using an Arduino Uno model and an ESP32 model in separate simulations.
+
+One Arduino sketch was written in Visual Studio Code with PlatformIO. According to the project procedure, it was built once and the generated HEX file was loaded into each Proteus simulation. The same pin numbers were used in both simulation designs. The simulation provided a visual way to observe the button and LED operation without assembling the circuit on physical hardware.
+
+
+Project objective
+
+The objective was to design and simulate a basic microcontroller circuit that:
+
+1. Reads the state of a push button connected to a digital input.
+2. Uses the button press as an input event.
+3. Toggles an LED connected to a digital output.
+4. Demonstrates the relationship between a physical-style input device and an output component.
+5. Presents the same project in separate Proteus simulations using Arduino Uno and ESP32 board models.
+
+
+Project background
+
+Microcontrollers can read signals from input devices and control output devices. In this project, the push button is the input and the LED is the output. The program repeatedly checks the button's electrical state. When it detects a new press, it changes the stored LED state and updates the LED output.
+
+The button is connected between digital pin 5 and ground. The program configures that pin with INPUT_PULLUP, which enables an internal pull-up resistor. This arrangement gives the input a stable HIGH reading while the button is released. Pressing the button connects the pin to ground, making the reading LOW.
+
+The LED is controlled by digital pin 2. A resistor is included in the circuit in series with the LED to limit current. The exact resistor value and detailed wiring layout are not specified in the project notes.
+
+
+2. SIMULATION SOFTWARE
+
+Proteus 8 Professional
+
+Proteus 8 Professional was used to create and run the circuit simulations. It provides a workspace for placing electronic components, wiring them together, and observing how a simulated circuit behaves. Board libraries were installed so that the Arduino and ESP32 models could be placed in the designs.
+
+3. TOOLS AND PROCEDURE
+
+Visual Studio Code and PlatformIO
+
+Visual Studio Code was used as the code editor, with PlatformIO used to configure and build the Arduino program. The project configuration targets an Arduino Uno using the Arduino framework and the Atmel AVR platform. PlatformIO creates firmware output from the source sketch.
+
+Proteus board libraries
+
+Proteus libraries for the Arduino and ESP32 models were installed to make those board models available for the simulations.
+
+
+Components and circuit design
+
+The simulation designs included the following components:
+
+- A microcontroller board model: Arduino Uno or ESP32.
+- A push button connected to digital pin 5 and ground.
+- An LED connected to digital pin 2.
+- A series resistor for the LED.
+- Wiring between the components and the selected board pins.
+
+The circuit was created by finding the required components in Proteus's component placement tools, adding them to the design, arranging them in the workspace, and connecting their terminals with wires. Separate Proteus designs were run for the two board models.
+
+The button uses active-low logic. This means the program interprets LOW as pressed and HIGH as released. This behavior follows from using INPUT_PULLUP and connecting the button between the input pin and ground.
+
+
+Procedure
+
+1. Installed the Proteus libraries for the Arduino and ESP32 board models.
+2. Opened Proteus and searched for the required components in the component placement area.
+3. Added the microcontroller, push button, LED, and resistor to the design workspace.
+4. Arranged the components and connected them according to the circuit design, using pin 5 for the button and pin 2 for the LED.
+5. Wrote one Arduino sketch in Visual Studio Code. The same source code was used for the project rather than writing separate sketches for each simulation.
+6. Built the sketch with PlatformIO using the Arduino Uno project configuration.
+7. Loaded the generated HEX file into the Arduino Uno model in Proteus and ran that simulation.
+8. Loaded the same HEX file into the ESP32 model in Proteus and ran that simulation separately.
+9. Observed the LED in both simulations with the button released and pressed, and captured screenshots to show the LED-off and LED-on states.
+
+Important scope note:
+
+The report records the simulation procedure used in this project. The PlatformIO configuration targets an Arduino Uno, so the generated HEX file is firmware built for that target. Using that same file with an ESP32 inside the configured Proteus simulation does not establish that the Arduino Uno firmware can run on a physical ESP32. A physical ESP32 normally requires firmware compiled for an ESP32 target. The two Proteus results should therefore be understood as observations from the specific simulation setup.
+
+
+4. FIRMWARE CODE
+
+The following is the Arduino sketch from the project source file:
+
+#include <Arduino.h>
+
+const int buttonPin = 5;
+const int ledPin = 2;
+
+int buttonState = HIGH;
+bool ledState = false;
+
+
+void setup() {
+  pinMode(buttonPin, INPUT_PULLUP);
+  pinMode(ledPin, OUTPUT);
+
+  digitalWrite(ledPin, LOW);
+
+  buttonState = digitalRead(buttonPin);
+
+}
+
+void loop() {
+  int reading = digitalRead(buttonPin);
+
+  if (buttonState != reading){
+    buttonState = reading;
+    
+    if (buttonState == LOW){
+      ledState = !ledState;
+      digitalWrite(ledPin, ledState? HIGH : LOW);
+    }
+  }
+  
+}
+
+
+5. HOW THE CODE WORKS
+
+Blank lines in the source are used to separate related sections and improve readability. Braces mark the beginning and end of functions and conditional blocks.
+
+Line 1: #include <Arduino.h>
+Includes the Arduino core declarations needed by the sketch. These provide Arduino functions such as pinMode(), digitalRead(), and digitalWrite(), as well as values such as HIGH and LOW.
+
+Line 2: Blank line.
+Separates the library include from the pin definitions.
+
+Line 3: const int buttonPin = 5;
+Creates a constant named buttonPin and assigns it the value 5. The program uses this pin to read the button.
+
+Line 4: const int ledPin = 2;
+Creates a constant named ledPin and assigns it the value 2. The program uses this pin to control the LED.
+
+Line 5: Blank line.
+Separates the pin definitions from the state variables.
+
+Line 6: int buttonState = HIGH;
+Declares buttonState to store the previous button reading. It starts at HIGH, which is the released state when INPUT_PULLUP is used and the button is wired to ground.
+
+Line 7: bool ledState = false;
+Declares a Boolean variable to remember whether the LED should be on. false represents the initial off state.
+
+Lines 8-9: Blank lines.
+Separate the global variables from the setup() function.
+
+Line 10: void setup() {
+Begins setup(), which Arduino runs once after the board starts or resets. The opening brace marks the start of the function body.
+
+Line 11: pinMode(buttonPin, INPUT_PULLUP);
+Configures pin 5 as an input and enables its internal pull-up resistor. With the button connected between pin 5 and ground, the input reads HIGH while released and LOW while pressed.
+
+Line 12: pinMode(ledPin, OUTPUT);
+Configures pin 2 as an output so the microcontroller can set the LED pin HIGH or LOW.
+
+Line 13: Blank line.
+Separates pin configuration from the initial output setting.
+
+Line 14: digitalWrite(ledPin, LOW);
+Sets the LED output pin LOW at startup, establishing the initial LED-off state for the circuit.
+
+Line 15: Blank line.
+Separates the initial LED output from the initial button reading.
+
+Line 16: buttonState = digitalRead(buttonPin);
+Reads the button's current state and saves it in buttonState. This initializes the stored reading to match the actual input when the program starts.
+
+Line 17: Blank line.
+Separates the initialization statement from the end of setup().
+
+Line 18: }
+Closes the setup() function.
+
+Line 19: Blank line.
+Separates setup() from loop().
+
+Line 20: void loop() {
+Begins loop(), which Arduino repeatedly executes while the board is running.
+
+Line 21: int reading = digitalRead(buttonPin);
+Reads the current logic level on pin 5 and stores it in reading. Because loop() repeats continuously, the program checks the button many times.
+
+Line 22: Blank line.
+Separates the current input reading from the comparison.
+
+Line 23: if (buttonState != reading){
+Checks whether the current button reading differs from the previously stored state. The code inside this block runs when a change is detected.
+
+Line 24: buttonState = reading;
+Updates buttonState to hold the new reading, so the program can compare against it on the next loop iteration.
+
+Line 25: Blank line.
+Separates the state update from the check for a press.
+
+Line 26: if (buttonState == LOW){
+Checks whether the changed state is LOW. With the pull-up wiring, LOW means the button has been pressed. The LED is not toggled when the changed state is HIGH, which corresponds to release.
+
+Line 27: ledState = !ledState;
+Uses the logical NOT operator (!) to invert ledState. If it was false, it becomes true; if it was true, it becomes false. This is what makes successive presses alternate the LED between off and on.
+
+Line 28: digitalWrite(ledPin, ledState? HIGH : LOW);
+Writes the appropriate output level to pin 2. The conditional expression selects HIGH when ledState is true and LOW when it is false.
+
+Line 29: }
+Closes the inner if block that handles a press.
+
+Line 30: }
+Closes the outer if block that handles a change in the button reading.
+
+Line 31: }
+Closes loop(). Arduino then begins loop() again.
+
+
+Program operation
+
+1. On startup, setup() configures the button input and LED output.
+2. The LED output is set LOW, so the LED begins in the off state.
+3. The program saves the initial button reading.
+4. loop() repeatedly reads the button input.
+5. When the reading changes, the program updates its stored button state.
+6. If the new state is LOW, meaning the button is pressed, the program flips ledState.
+7. The program sends HIGH or LOW to the LED pin according to the new saved LED state.
+8. Releasing the button changes the input back to HIGH but does not toggle the LED. The next press toggles it again.
+
+The current sketch does not implement software debouncing. Real mechanical buttons can produce rapid electrical transitions as their contacts settle, and these transitions may sometimes be interpreted as multiple changes. The Proteus simulation may not reproduce the same contact behavior as a physical button.
+
+
+6. SIMULATION
+
+The project was run in two separate Proteus simulations, one using the Arduino Uno board model and one using the ESP32 board model. The intended behavior was that each button press changed the LED state, allowing the two visible states to be documented.
+
+Insert the four screenshots below. Use clear images that show the selected board, button, LED, and the LED state.
+
+
+SCREENSHOT 1 — ARDUINO UNO, LED OFF
+
+
+
+
+
+
+
+
+
+
+[Place Arduino Uno simulation screenshot here]
+
+
+
+
+
+
+
+
+
+
+SCREENSHOT 2 — ARDUINO UNO, LED ON
+
+
+
+
+
+
+
+
+
+
+[Place Arduino Uno simulation screenshot here]
+
+
+
+
+
+
+
+
+
+
+SCREENSHOT 3 — ESP32, LED OFF
+
+
+
+
+
+
+
+
+
+
+[Place ESP32 simulation screenshot here]
+
+
+
+
+
+
+
+
+
+
+SCREENSHOT 4 — ESP32, LED ON
+
+
+
+
+
+
+
+
+
+
+[Place ESP32 simulation screenshot here]
+
+
+
+
+
+
+
+
+
+
+7. CONCLUSION
+
+This project demonstrates the basic relationship between a digital input and a digital output. A button connected using INPUT_PULLUP provides a defined HIGH state while released and a LOW state while pressed. The Arduino sketch detects a change to the pressed state, alternates a Boolean LED state, and writes that state to the LED output.
+
+The same sketch and generated HEX file were used in the two Proteus simulations as described in the project procedure. The screenshots added to this report will provide visual evidence of the LED-off and LED-on states for each board model. The simulation-specific use of the Arduino Uno HEX file with the ESP32 model should not be taken to imply compatibility with a physical ESP32; physical hardware requires firmware built for its target microcontroller.
+
+
+8. REFERENCES
+
+- Project README: readme.md
+- Project firmware: src/main.cpp
+- PlatformIO configuration: platformio.ini
+- Simulation software: Proteus 8 Professional

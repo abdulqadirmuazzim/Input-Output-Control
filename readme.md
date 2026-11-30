@@ -69,7 +69,9 @@ void loop() {
 - `pinMode(ledPin, OUTPUT)` configures pin 2 to control the LED. `digitalWrite(ledPin, LOW)` starts with the LED off, and `buttonState = digitalRead(buttonPin)` records the button's initial reading.
 - In `loop()`, `digitalRead(buttonPin)` checks the button repeatedly. The first `if` detects when the reading changes; the inner `if` responds only when that new reading is `LOW` (a press). `ledState = !ledState` flips the saved LED state, and `digitalWrite()` applies that state to the LED.
 
-## Simulation screenshots
+## Simulation Video
+
+![Simulation](./static/demo-vid.gif)
 
 ### Arduino — LED off
 
